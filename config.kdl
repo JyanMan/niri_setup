@@ -6,6 +6,11 @@
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://yalter.github.io/niri/Configuration:-Input
+output "Virtual-1" {
+    // off
+    mode "1920x1080@60"
+}
+
 input {
     keyboard {
         xkb {
@@ -167,7 +172,8 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#8ea598"
+        active-color "#83c092" // everforest
+        // active-color "#8ea598" // gruvbox
         // active-color "#ebdbb2"
         // active-color "#8ec07c"
         // active-color "#fe8019"
@@ -272,7 +278,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
-spawn-sh-at-startup "exec swaybg -i ~/Pictures/wallpapers/gruvbox_astro.jpg -m fill"
+spawn-sh-at-startup "exec swaybg -i ~/Pictures/wallpapers/mist_forest_1.png -m fill"
 spawn-sh-at-startup "xwayland-satellite"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -316,11 +322,18 @@ animations {
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
 window-rule {
+    
     // This regular expression is intentionally made as specific as possible,
     // since this is the default config, and we want no false positives.
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+}
+
+window-rule {
+    match app-id="Godot" title=r#"New Game Project \(DEBUG\)"#
+    open-floating true
+    open-focused true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -368,6 +381,10 @@ binds {
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
     Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // move to virtual monitor if you've created one
+    Mod+Shift+Ctrl+V { move-window-to-monitor "Virtual-1"; }
+    Mod+Shift+Ctrl+M { move-window-to-monitor "eDP-1"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
@@ -620,4 +637,9 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
+
+    // CUSTOMIZED: ADDED BINDINGS
+    // Mod+n { spawn-sh "setsid -f alacritty --working-directory \"$PWD\""; }
+    // Mod+n { spawn-sh "alacritty-dup-working-dir"; }
+
 }
